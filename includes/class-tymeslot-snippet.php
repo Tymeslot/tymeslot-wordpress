@@ -25,14 +25,57 @@ defined( 'ABSPATH' ) || exit;
 class Tymeslot_Snippet {
 
 	/**
-	 * Default popup button label (matches Core).
+	 * Default popup and link labels per booking locale, as Core's
+	 * `SnippetLabel.label/3` writes them (the guest-facing `embed` gettext
+	 * domain). "Auto" (no locale) and any code not listed use English, Core's
+	 * default booking locale. Core shows the Dutch words only when the host's
+	 * booking page offers Dutch; the plugin cannot see that, and an embed set
+	 * to Dutch implies it, so it always uses them.
+	 *
+	 * @var array<string,array{popup:string,link:string}>
 	 */
-	const DEFAULT_BUTTON_LABEL = 'Book a Meeting';
-
-	/**
-	 * Default direct-link text (matches Core).
-	 */
-	const DEFAULT_LINK_LABEL = 'Schedule a meeting';
+	const DEFAULT_LABELS = array(
+		'en' => array(
+			'popup' => 'Book a Meeting',
+			'link'  => 'Schedule a meeting',
+		),
+		'cs' => array(
+			'popup' => 'Zarezervovat schůzku',
+			'link'  => 'Naplánovat schůzku',
+		),
+		'de' => array(
+			'popup' => 'Termin buchen',
+			'link'  => 'Termin vereinbaren',
+		),
+		'es' => array(
+			'popup' => 'Reservar una reunión',
+			'link'  => 'Reservar una reunión',
+		),
+		'fr' => array(
+			'popup' => 'Réserver une réunion',
+			'link'  => 'Planifier une réunion',
+		),
+		'it' => array(
+			'popup' => 'Prenota una riunione',
+			'link'  => 'Pianifica una riunione',
+		),
+		'pl' => array(
+			'popup' => 'Zarezerwuj spotkanie',
+			'link'  => 'Zarezerwuj spotkanie',
+		),
+		'pt' => array(
+			'popup' => 'Agendar uma reunião',
+			'link'  => 'Agende uma reunião',
+		),
+		'uk' => array(
+			'popup' => 'Запланувати зустріч',
+			'link'  => 'Запланувати зустріч',
+		),
+		'nl' => array(
+			'popup' => 'Afspraak boeken',
+			'link'  => 'Plan een afspraak',
+		),
+	);
 
 	/**
 	 * Render the full, copyable snippet for the given mode — the byte-identical
@@ -76,8 +119,18 @@ class Tymeslot_Snippet {
 			return null;
 		}
 
+		$markup = $parts['markup'];
+
+		// Core's popup snippet is a plain link (so it still works without the
+		// script). On a WordPress page, give it the theme's button styling via
+		// the core `wp-element-button` class, as it was a <button> before Core
+		// made it a link. The copyable snippet keeps Core's exact markup.
+		if ( 'popup' === Tymeslot_Settings::sanitize_mode( $mode ) ) {
+			$markup = str_replace( '<a href=', '<a class="wp-element-button tymeslot-popup-button" href=', $markup );
+		}
+
 		return array(
-			'markup'    => $parts['markup'],
+			'markup'    => $markup,
 			'inline_js' => $parts['inline_js'],
 		);
 	}
@@ -129,11 +182,33 @@ class Tymeslot_Snippet {
 			self::pick( $args, 'username', Tymeslot_Settings::get( 'username', '' ) )
 		);
 
+		// A booking page and a meeting type are per-embed only (never a site
+		// default) and each is one validated segment. The address is joined
+		// here, from validated segments and a literal `/` only, because it is
+		// interpolated raw into inline JavaScript (see popup()).
+		//
+		// A segment that was given but fails validation voids the whole embed
+		// rather than being dropped: dropping it would open a page the embed
+		// was not for (Core emits an address that opens nothing instead).
+		$page         = self::clean_slug( $args, 'page' );
+		$meeting_type = self::clean_slug( $args, 'meeting_type' );
+		$address      = '';
+		$booking_url  = '';
+
+		if ( '' !== $username && null !== $page && null !== $meeting_type ) {
+			$address     = '' !== $page ? $username . '/' . $page : $username;
+			$booking_url = $base . '/' . $address . ( '' !== $meeting_type ? '/' . $meeting_type : '' );
+		} else {
+			$meeting_type = '';
+		}
+
 		return array(
-			'username'       => $username,
+			'username'       => $address,
+			'meeting_type'   => $meeting_type,
 			'base_url'       => $base,
-			'booking_url'    => '' !== $username ? $base . '/' . $username : '',
+			'booking_url'    => $booking_url,
 			'theme'          => Tymeslot_Settings::sanitize_theme( self::pick( $args, 'theme', Tymeslot_Settings::get( 'theme', '' ) ) ),
+			'primary_color'  => Tymeslot_Settings::sanitize_primary_color( self::pick( $args, 'primary_color', Tymeslot_Settings::get( 'primary_color', '' ) ) ),
 			'locale'         => Tymeslot_Settings::sanitize_locale( self::pick( $args, 'locale', Tymeslot_Settings::get( 'locale', '' ) ) ),
 			'layout'         => self::clean_layout( self::pick( $args, 'layout', Tymeslot_Settings::get( 'layout', 'column' ) ) ),
 			'initial_height' => Tymeslot_Settings::sanitize_int_in_range( self::pick( $args, 'initial_height', Tymeslot_Settings::get( 'initial_height', '' ) ), Tymeslot_Settings::MIN_DIMENSION, Tymeslot_Settings::MAX_DIMENSION ),
@@ -152,8 +227,10 @@ class Tymeslot_Snippet {
 		$attrs = implode(
 			'',
 			array(
+				self::data_attr( 'meeting-type', $o['meeting_type'] ),
 				self::data_attr( 'locale', $o['locale'] ),
 				self::data_attr( 'theme', $o['theme'] ),
+				self::data_attr( 'primary-color', $o['primary_color'] ),
 				self::data_attr( 'layout', self::layout_override( $o['layout'] ) ),
 				self::data_attr( 'initial-height', self::int_str( $o['initial_height'] ) ),
 				self::data_attr( 'max-width', self::int_str( $o['max_width'] ) ),
@@ -178,18 +255,24 @@ class Tymeslot_Snippet {
 	 */
 	private static function popup( $o ) {
 		$js_options = self::build_js_options( $o );
-		$label      = '' !== $o['label'] ? $o['label'] : self::DEFAULT_BUTTON_LABEL;
+		$label      = '' !== $o['label'] ? $o['label'] : self::default_label( 'popup', $o['locale'] );
 
-		// SECURITY INVARIANT: $o['username'] is interpolated raw into an inline JS
-		// string literal (no esc_js / quoting), kept byte-identical to Core's
-		// generator. This is XSS-safe ONLY because Settings::sanitize_username()
-		// constrains the value to ^[a-z0-9][a-z0-9_-]{0,59}$ — no quote, angle
-		// bracket or backslash can reach here. If Core's username format is ever
-		// loosened to allow ' " < or \, this becomes a stored-XSS vector and the
-		// value must be wrapped in esc_js(). The same invariant guards floating().
+		// SECURITY INVARIANT: $o['username'] (the address) is interpolated raw
+		// into an inline JS string literal (no esc_js / quoting), kept
+		// byte-identical to Core's generator. This is XSS-safe ONLY because it is
+		// joined in normalize() from segments that passed
+		// Settings::sanitize_username() / sanitize_slug() ([a-z0-9_-]) and a
+		// literal `/`: no quote, angle bracket or backslash can reach here. If
+		// either sanitiser is ever loosened, this becomes a stored-XSS vector and
+		// the value must be wrapped in esc_js(). The same invariant guards the
+		// options object and floating().
+		//
+		// A plain link to the booking page (Core's fallback): a visitor whose
+		// embed.js never loaded still reaches the booking page in a new tab.
 		$markup = "<!-- Tymeslot Popup -->\n"
-			. '<button onclick="if(window.TymeslotBooking){TymeslotBooking.open(\'' . $o['username'] . '\'' . $js_options . ")}else{alert('Booking system is currently unavailable.')}\">"
-			. esc_html( $label ) . '</button>';
+			. '<a href="' . self::esc_src( $o['booking_url'] ) . esc_attr( self::link_query( $o ) ) . '" target="_blank" rel="noopener"'
+			. ' onclick="if(window.TymeslotBooking){event.preventDefault();TymeslotBooking.open(\'' . $o['username'] . '\'' . $js_options . ')}">'
+			. esc_html( $label ) . '</a>';
 
 		return array(
 			'snippet'   => $markup . "\n" . self::runtime_tag( $o ),
@@ -244,10 +327,11 @@ class Tymeslot_Snippet {
 	 * @return array{snippet:string,markup:string,inline_js:string}
 	 */
 	private static function link( $o ) {
-		$query = ( 'column' === self::layout_override( $o['layout'] ) ) ? '?layout=column' : '';
-		$label = '' !== $o['label'] ? $o['label'] : self::DEFAULT_LINK_LABEL;
+		$label = '' !== $o['label'] ? $o['label'] : self::default_label( 'link', $o['locale'] );
 
-		$markup = '<a href="' . self::esc_src( $o['booking_url'] ) . $query . '">' . esc_html( $label ) . '</a>';
+		// The query is built only from validated values (`column`, a locale
+		// code), so it carries nothing to escape; Core leaves its `&` raw here.
+		$markup = '<a href="' . self::esc_src( $o['booking_url'] ) . self::link_query( $o ) . '">' . esc_html( $label ) . '</a>';
 
 		// A plain anchor needs no runtime, so every rendering is identical.
 		return array(
@@ -271,13 +355,47 @@ class Tymeslot_Snippet {
 	}
 
 	/**
+	 * The query string a link (and the popup's fallback href) carries, as
+	 * Core's `link_query/1`: `layout=column` when the layout is column, then
+	 * `locale=` when a language is set. A link opens the booking page without
+	 * embed.js, so both must ride on the URL.
+	 *
+	 * @param array<string,mixed> $o Normalised options.
+	 * @return string `?…` or ''.
+	 */
+	private static function link_query( $o ) {
+		$params = array();
+
+		if ( 'column' === self::layout_override( $o['layout'] ) ) {
+			$params[] = 'layout=column';
+		}
+		if ( '' !== $o['locale'] ) {
+			$params[] = 'locale=' . $o['locale'];
+		}
+
+		return empty( $params ) ? '' : '?' . implode( '&', $params );
+	}
+
+	/**
+	 * The default popup or link label in the embed's language (see
+	 * DEFAULT_LABELS).
+	 *
+	 * @param string $kind   `popup` or `link`.
+	 * @param string $locale Sanitised locale code, or '' for Auto.
+	 * @return string
+	 */
+	private static function default_label( $kind, $locale ) {
+		$labels = isset( self::DEFAULT_LABELS[ $locale ] ) ? self::DEFAULT_LABELS[ $locale ] : self::DEFAULT_LABELS['en'];
+
+		return $labels[ $kind ];
+	}
+
+	/**
 	 * Build the JS options object passed as the 2nd argument to
 	 * `TymeslotBooking.open` / `initFloating`.
 	 *
-	 * Key order matches the Core map's runtime enumeration order on the
-	 * booking server (layout, locale, theme, maxWidth). The order is cosmetic
-	 * — embed.js reads a plain JS object — so a future Erlang/OTP map-ordering
-	 * change would only affect snippet whitespace, never behaviour. Empty
+	 * Key order matches Core's keyword list in `build_js_options/1`
+	 * (meetingType, layout, locale, maxWidth, primaryColor, theme). Empty
 	 * values are dropped; `maxWidth` is numeric (unquoted), the rest are
 	 * single-quoted strings. Returns '' when empty.
 	 *
@@ -286,10 +404,12 @@ class Tymeslot_Snippet {
 	 */
 	private static function build_js_options( $o ) {
 		$pairs = array(
-			'layout'   => self::quote_str( self::layout_override( $o['layout'] ) ),
-			'locale'   => self::quote_str( $o['locale'] ),
-			'theme'    => self::quote_str( $o['theme'] ),
-			'maxWidth' => self::int_str( $o['max_width'] ),
+			'meetingType'  => self::quote_str( $o['meeting_type'] ),
+			'layout'       => self::quote_str( self::layout_override( $o['layout'] ) ),
+			'locale'       => self::quote_str( $o['locale'] ),
+			'maxWidth'     => self::int_str( $o['max_width'] ),
+			'primaryColor' => self::quote_str( $o['primary_color'] ),
+			'theme'        => self::quote_str( $o['theme'] ),
 		);
 
 		$parts = array();
@@ -386,6 +506,27 @@ class Tymeslot_Snippet {
 	 */
 	private static function esc_src( $url ) {
 		return esc_url( $url );
+	}
+
+	/**
+	 * Read and validate one slug segment (booking page or meeting type). Not
+	 * inherited from settings: these name one embed's target.
+	 *
+	 * @param array<string,mixed> $args Raw attributes.
+	 * @param string              $key  `page` or `meeting_type`.
+	 * @return string|null Validated slug, '' when none was given, or null when
+	 *                     one was given but is invalid.
+	 */
+	private static function clean_slug( $args, $key ) {
+		$raw = trim( (string) self::pick( $args, $key, '' ) );
+
+		if ( '' === $raw ) {
+			return '';
+		}
+
+		$slug = Tymeslot_Settings::sanitize_slug( $raw );
+
+		return '' === $slug ? null : $slug;
 	}
 
 	/**

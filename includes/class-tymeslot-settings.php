@@ -34,23 +34,32 @@ class Tymeslot_Settings {
 	 */
 	public static function themes() {
 		return array(
-			'1' => __( 'Quill — elegant glassmorphism', 'tymeslot' ),
-			'2' => __( 'Rhythm — immersive video background', 'tymeslot' ),
+			'1' => __( 'Quill: dark glassmorphism card', 'tymeslot' ),
+			'2' => __( 'Rhythm: immersive video background', 'tymeslot' ),
+			'3' => __( 'Paper: one calm card in your palette, light or dark', 'tymeslot' ),
+			'4' => __( 'Folio: introduces you with a cover, portrait and bio', 'tymeslot' ),
 		);
 	}
 
 	/**
-	 * Supported locales, mirrored from Core `config :tymeslot, :locales`.
+	 * Booking languages, mirrored from Core `config :tymeslot, :locales`
+	 * (`Locales.supported(:booking)`), in Core's order. `nl` is booking-only
+	 * in Core: a booking page offers it only once its host adds it.
 	 *
 	 * @return array<string,string> Map of locale code => native name.
 	 */
 	public static function locales() {
 		return array(
-			'en' => 'English',
+			'cs' => 'Čeština',
 			'de' => 'Deutsch',
-			'uk' => 'Українська',
+			'en' => 'English',
+			'es' => 'Español',
 			'fr' => 'Français',
 			'it' => 'Italiano',
+			'pl' => 'Polski',
+			'pt' => 'Português (Brasil)',
+			'uk' => 'Українська',
+			'nl' => 'Nederlands',
 		);
 	}
 
@@ -91,6 +100,7 @@ class Tymeslot_Settings {
 			'username'       => '',
 			'theme'          => '',
 			'locale'         => '',
+			'primary_color'  => '',
 			'layout'         => 'column',
 			'initial_height' => 700,
 			'max_width'      => 1000,
@@ -188,6 +198,8 @@ class Tymeslot_Settings {
 		$out['locale']   = self::sanitize_locale( isset( $input['locale'] ) ? $input['locale'] : '' );
 		$out['layout']   = self::sanitize_layout( isset( $input['layout'] ) ? $input['layout'] : 'column' );
 
+		$out['primary_color'] = self::sanitize_primary_color( isset( $input['primary_color'] ) ? $input['primary_color'] : '' );
+
 		$out['initial_height'] = self::sanitize_int_in_range( isset( $input['initial_height'] ) ? $input['initial_height'] : '', self::MIN_DIMENSION, self::MAX_DIMENSION, $defaults['initial_height'] );
 		$out['max_width']      = self::sanitize_int_in_range( isset( $input['max_width'] ) ? $input['max_width'] : '', self::MIN_DIMENSION, self::MAX_DIMENSION, $defaults['max_width'] );
 
@@ -195,8 +207,14 @@ class Tymeslot_Settings {
 	}
 
 	/**
-	 * Sanitise a Tymeslot username. Conservative slug: lowercase letters,
-	 * digits, hyphen and underscore, matching Core's public handle format.
+	 * Sanitise a Tymeslot username: lowercase letters, digits, hyphen and
+	 * underscore, starting with a letter or digit, 3 to 30 characters, as
+	 * Core's `UsernameValidator` accepts.
+	 *
+	 * SECURITY: the result is interpolated raw into inline JavaScript by the
+	 * snippet engine (popup/floating). Never loosen this to accept a quote,
+	 * backslash, angle bracket or `/`; a booking page or meeting type is a
+	 * separate segment, validated by sanitize_slug().
 	 *
 	 * @param mixed $value Raw username.
 	 * @return string Empty string if invalid.
@@ -205,7 +223,41 @@ class Tymeslot_Settings {
 		$value = strtolower( trim( (string) $value ) );
 		$value = ltrim( $value, '@' );
 
-		return preg_match( '/^[a-z0-9][a-z0-9_-]{0,59}$/', $value ) ? $value : '';
+		return preg_match( '/^[a-z0-9][a-z0-9_-]{2,29}$/', $value ) ? $value : '';
+	}
+
+	/**
+	 * Sanitise one slug segment of a booking address: a booking page's slug or
+	 * a meeting type's. Same characters as a username, 1 to 80 long, as Core's
+	 * snippet generator accepts. One segment only: no `/`.
+	 *
+	 * SECURITY: as with sanitize_username(), the result reaches inline
+	 * JavaScript raw, so the character set must stay this narrow.
+	 *
+	 * @param mixed $value Raw slug.
+	 * @return string Empty string if invalid.
+	 */
+	public static function sanitize_slug( $value ) {
+		$value = strtolower( trim( (string) $value ) );
+
+		return preg_match( '/^[a-z0-9][a-z0-9_-]{0,79}$/', $value ) ? $value : '';
+	}
+
+	/**
+	 * Accent colour as Core reads it (`Colour.cast_hex/1`): `#rgb` or
+	 * `#rrggbb`, returned as lowercase `#rrggbb`.
+	 *
+	 * @param mixed $value Raw colour.
+	 * @return string Empty string if invalid.
+	 */
+	public static function sanitize_primary_color( $value ) {
+		$value = strtolower( trim( (string) $value ) );
+
+		if ( preg_match( '/^#([0-9a-f])([0-9a-f])([0-9a-f])$/', $value, $m ) ) {
+			return '#' . $m[1] . $m[1] . $m[2] . $m[2] . $m[3] . $m[3];
+		}
+
+		return preg_match( '/^#[0-9a-f]{6}$/', $value ) ? $value : '';
 	}
 
 	/**
