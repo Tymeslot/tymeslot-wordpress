@@ -1,6 +1,6 @@
 {
   "name": "tymeslot-wordpress",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Official Tymeslot booking & scheduling plugin for WordPress — shortcode, Gutenberg block, and embed generator.",
   "author": "Tymeslot",
   "license": "GPL-2.0-or-later",

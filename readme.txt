@@ -2,9 +2,9 @@
 Contributors: luka113
 Tags: booking, appointments, scheduling, calendar, meetings
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,14 +29,15 @@ Everything is driven by your real Tymeslot booking page, so availability, time z
 
 * **Open source** — self-host the whole platform, or use the managed cloud at tymeslot.app. This plugin works with both.
 * **Privacy-first** — your booking data stays in your Tymeslot account. The plugin stores only your settings.
-* **Beautiful booking themes** — choose Quill (elegant glassmorphism) or Rhythm (immersive video background). The booker keeps the brand colours you set in your Tymeslot account.
+* **Beautiful booking themes** — choose Quill, Rhythm, Paper or Folio, or keep the theme set in your Tymeslot account. Use your account’s brand colours, or set an accent colour per embed.
 * **Auto-resizing** — the embedded booker grows and shrinks to fit its content, with no awkward scrollbars.
-* **Multilingual** — render the booker in English, German, Ukrainian, French, or Italian.
+* **Multilingual** — render the booker in Czech, Dutch, English, French, German, Italian, Polish, Portuguese, Spanish or Ukrainian.
+* **Any booking page or meeting type**: embed your main page, one of your booking pages, or open straight on a single meeting type.
 
 = Three ways to add it =
 
 1. **Block** — insert the “Tymeslot Booking” block and configure it in the sidebar.
-2. **Shortcode** — `[tymeslot username="you" mode="inline"]` in any post, page, or widget.
+2. **Shortcode** — `[tymeslot username="you" mode="inline"]` in any post, page, or widget. Add `page="coaching"` for a booking page, `type="intro-call"` for one meeting type, and `theme`, `color`, `locale`, `layout`, `height`, `width` or `label` to change the look.
 3. **Embed generator** — build and copy a ready-made snippet from the plugin’s settings screen for any page builder or custom theme.
 
 = Connecting to Tymeslot (third-party service) =
@@ -84,7 +85,11 @@ In your Tymeslot account — never in WordPress. The plugin only stores your loc
 
 = Can I change the look of the booker? =
 
-Yes. Choose a theme (Quill or Rhythm), pick a layout (column or centred), and a language. Set defaults once on the Setup tab, or override them per block/shortcode. Your brand colour is set in your Tymeslot account and is applied to the booker automatically.
+Yes. Choose a theme (Quill, Rhythm, Paper or Folio), an accent colour, a layout (column or centred) and a language. Set defaults once on the Setup tab, or override them per block or shortcode. Leave the colour blank to keep the palette set in your Tymeslot account.
+
+= The inline booker shows a dark background. Can I make it light? =
+
+The dark ground is the Quill theme, Tymeslot’s default. In a popup it sits inside a dimmed overlay, so it is less noticeable there than inline on a light page. For a light booker, choose the **Paper** theme in the block’s Appearance panel (or `theme="3"` in the shortcode), or make Paper your theme in Tymeslot so every embed uses it.
 
 = Does it slow down my site? =
 
@@ -106,6 +111,17 @@ Development happens in the open. The full, un-minified source — including the 
 
 == Changelog ==
 
+= 1.1.0 =
+* New: embed one of your booking pages, or open straight on a single meeting type (block sidebar, generator, and the shortcode's `page` and `type` attributes).
+* New: Paper and Folio themes, and an accent colour per embed or as a site default.
+* New: Czech, Dutch, Polish, Portuguese and Spanish booking languages.
+* Changed: the popup button is now a link to your booking page that opens the booker in an overlay, so visitors can still book if the script is blocked. It keeps your theme's button style.
+* Changed: popup and link text defaults to the embed's language, and links carry the chosen language.
+* Changed: generated snippets match the current Tymeslot embed generator.
+* Fixed: the Tymeslot logo on the settings screen.
+* Fixed: uninstalling on a multisite network with more than 100 sites now removes the settings from every site.
+* Tested with WordPress 7.2.
+
 = 1.0.0 =
 * Initial release.
 * Tymeslot Booking Gutenberg block (inline, popup, floating, link).
@@ -117,6 +133,9 @@ Development happens in the open. The full, un-minified source — including the 
 * Themes (Quill, Rhythm), layout, and language options.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Embed booking pages and single meeting types, choose the new Paper and Folio themes, set an accent colour, and use five more languages.
 
 = 1.0.0 =
 First release of the official Tymeslot plugin for WordPress.
