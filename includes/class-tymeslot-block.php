@@ -52,7 +52,10 @@ class Tymeslot_Block {
 			isset( $attributes['mode'] ) ? $attributes['mode'] : 'inline',
 			array(
 				'username'       => isset( $attributes['username'] ) ? $attributes['username'] : '',
+				'page'           => isset( $attributes['page'] ) ? $attributes['page'] : '',
+				'meeting_type'   => isset( $attributes['meetingType'] ) ? $attributes['meetingType'] : '',
 				'theme'          => isset( $attributes['theme'] ) ? $attributes['theme'] : '',
+				'primary_color'  => isset( $attributes['primaryColor'] ) ? $attributes['primaryColor'] : '',
 				'locale'         => isset( $attributes['locale'] ) ? $attributes['locale'] : '',
 				'layout'         => isset( $attributes['layout'] ) ? $attributes['layout'] : '',
 				'initial_height' => isset( $attributes['initialHeight'] ) ? $attributes['initialHeight'] : '',
@@ -90,6 +93,7 @@ class Tymeslot_Block {
 				'defaults'    => array(
 					'username'      => Tymeslot_Settings::get( 'username', '' ),
 					'theme'         => Tymeslot_Settings::get( 'theme', '' ),
+					'primaryColor'  => Tymeslot_Settings::get( 'primary_color', '' ),
 					'locale'        => Tymeslot_Settings::get( 'locale', '' ),
 					'layout'        => Tymeslot_Settings::get( 'layout', 'column' ),
 					'initialHeight' => Tymeslot_Settings::get( 'initial_height', 700 ),

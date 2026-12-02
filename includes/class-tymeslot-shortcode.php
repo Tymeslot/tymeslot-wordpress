@@ -37,8 +37,11 @@ class Tymeslot_Shortcode {
 		$atts = shortcode_atts(
 			array(
 				'username' => '',
+				'page'     => '',
+				'type'     => '',
 				'mode'     => 'inline',
 				'theme'    => '',
+				'color'    => '',
 				'locale'   => '',
 				'layout'   => '',
 				'height'   => '',
@@ -53,7 +56,10 @@ class Tymeslot_Shortcode {
 			$atts['mode'],
 			array(
 				'username'       => $atts['username'],
+				'page'           => $atts['page'],
+				'meeting_type'   => $atts['type'],
 				'theme'          => $atts['theme'],
+				'primary_color'  => $atts['color'],
 				'locale'         => $atts['locale'],
 				'layout'         => $atts['layout'],
 				'initial_height' => $atts['height'],
@@ -81,7 +87,7 @@ class Tymeslot_Shortcode {
 		}
 
 		return '<p class="tymeslot-shortcode-notice" style="padding:12px 16px;border:1px dashed #14b8a6;border-radius:8px;color:#0f766e;background:#f0fdfa;font-size:14px;">'
-			. esc_html__( 'Tymeslot: add a username to this shortcode (or set a default in Settings → Tymeslot) to show your booking page.', 'tymeslot' )
+			. esc_html__( 'Tymeslot: add a valid username to this shortcode (or set a default in Settings → Tymeslot) to show your booking page. A page or type must be a slug as shown in Tymeslot → Embed & Share.', 'tymeslot' )
 			. '</p>';
 	}
 }

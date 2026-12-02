@@ -46,8 +46,11 @@ const optionField = ( choices, includeBlank, blankLabel ) => {
 export default function Edit( { attributes, setAttributes } ) {
 	const {
 		username,
+		page,
+		meetingType,
 		mode,
 		theme,
+		primaryColor,
 		locale,
 		layout,
 		initialHeight,
@@ -57,40 +60,90 @@ export default function Edit( { attributes, setAttributes } ) {
 
 	const blockProps = useBlockProps( { className: 'tymeslot-block-editor' } );
 	const effectiveUsername = username || DATA.defaults.username || '';
+	const address = [ effectiveUsername, page, meetingType ]
+		.filter( Boolean )
+		.join( '/' );
 	const modeLabel =
 		( DATA.modes.find( ( m ) => m.value === mode ) || {} ).label || mode;
 
 	const isInline = mode === 'inline';
 	const isLink = mode === 'link';
-	const usesButtonLabel = mode === 'popup' || mode === 'floating' || mode === 'link';
+	const usesButtonLabel =
+		mode === 'popup' || mode === 'floating' || mode === 'link';
 	const usesWidth = mode !== 'link';
 
 	return (
 		<div { ...blockProps }>
 			<InspectorControls>
-				<PanelBody title={ __( 'Booking', 'tymeslot' ) } initialOpen={ true }>
+				<PanelBody
+					title={ __( 'Booking', 'tymeslot' ) }
+					initialOpen={ true }
+				>
 					<TextControl
 						label={ __( 'Tymeslot username', 'tymeslot' ) }
 						value={ username }
-						onChange={ ( value ) => setAttributes( { username: value } ) }
+						onChange={ ( value ) =>
+							setAttributes( { username: value } )
+						}
 						placeholder={ DATA.defaults.username || 'your-handle' }
 						help={
 							DATA.defaults.username
-								? __( 'Leave blank to use the site default.', 'tymeslot' )
-								: __( 'The handle in your booking page URL.', 'tymeslot' )
+								? __(
+										'Leave blank to use the site default.',
+										'tymeslot'
+								  )
+								: __(
+										'The handle in your booking page URL.',
+										'tymeslot'
+								  )
 						}
 						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+					/>
+					<TextControl
+						label={ __( 'Booking page (optional)', 'tymeslot' ) }
+						value={ page }
+						onChange={ ( value ) =>
+							setAttributes( { page: value } )
+						}
+						placeholder="coaching"
+						help={ __(
+							'The page’s slug, the part after your username in its address. Leave blank for your main page.',
+							'tymeslot'
+						) }
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+					/>
+					<TextControl
+						label={ __( 'Meeting type (optional)', 'tymeslot' ) }
+						value={ meetingType }
+						onChange={ ( value ) =>
+							setAttributes( { meetingType: value } )
+						}
+						placeholder="intro-call"
+						help={ __(
+							'Opens straight on one meeting type. Tymeslot → Embed & Share shows each slug.',
+							'tymeslot'
+						) }
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
 					/>
 					<SelectControl
 						label={ __( 'Display as', 'tymeslot' ) }
 						value={ mode }
 						options={ optionField( DATA.modes, false ) }
-						onChange={ ( value ) => setAttributes( { mode: value } ) }
+						onChange={ ( value ) =>
+							setAttributes( { mode: value } )
+						}
 						__nextHasNoMarginBottom
+						__next40pxDefaultSize
 					/>
 				</PanelBody>
 
-				<PanelBody title={ __( 'Appearance', 'tymeslot' ) } initialOpen={ false }>
+				<PanelBody
+					title={ __( 'Appearance', 'tymeslot' ) }
+					initialOpen={ false }
+				>
 					<SelectControl
 						label={ __( 'Theme', 'tymeslot' ) }
 						value={ theme }
@@ -99,8 +152,25 @@ export default function Edit( { attributes, setAttributes } ) {
 							true,
 							__( 'Account default', 'tymeslot' )
 						) }
-						onChange={ ( value ) => setAttributes( { theme: value } ) }
+						onChange={ ( value ) =>
+							setAttributes( { theme: value } )
+						}
 						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+					/>
+					<TextControl
+						label={ __( 'Accent colour', 'tymeslot' ) }
+						value={ primaryColor }
+						onChange={ ( value ) =>
+							setAttributes( { primaryColor: value } )
+						}
+						placeholder={ DATA.defaults.primaryColor || '#14b8a6' }
+						help={ __(
+							'A hex colour such as #14b8a6. Leave blank to keep your account’s palette.',
+							'tymeslot'
+						) }
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
 					/>
 					<SelectControl
 						label={ __( 'Layout', 'tymeslot' ) }
@@ -108,14 +178,17 @@ export default function Edit( { attributes, setAttributes } ) {
 						options={ optionField(
 							DATA.layouts,
 							true,
-							__( 'Account default', 'tymeslot' )
+							__( 'Site default', 'tymeslot' )
 						) }
-						onChange={ ( value ) => setAttributes( { layout: value } ) }
+						onChange={ ( value ) =>
+							setAttributes( { layout: value } )
+						}
 						help={ __(
 							'Column fills the container width; Default is a centred card.',
 							'tymeslot'
 						) }
 						__nextHasNoMarginBottom
+						__next40pxDefaultSize
 					/>
 					<SelectControl
 						label={ __( 'Language', 'tymeslot' ) }
@@ -125,12 +198,18 @@ export default function Edit( { attributes, setAttributes } ) {
 							true,
 							__( 'Visitor / account default', 'tymeslot' )
 						) }
-						onChange={ ( value ) => setAttributes( { locale: value } ) }
+						onChange={ ( value ) =>
+							setAttributes( { locale: value } )
+						}
 						__nextHasNoMarginBottom
+						__next40pxDefaultSize
 					/>
 				</PanelBody>
 
-				<PanelBody title={ __( 'Size', 'tymeslot' ) } initialOpen={ false }>
+				<PanelBody
+					title={ __( 'Size', 'tymeslot' ) }
+					initialOpen={ false }
+				>
 					{ isInline && (
 						<RangeControl
 							label={ __( 'Initial height (px)', 'tymeslot' ) }
@@ -147,18 +226,22 @@ export default function Edit( { attributes, setAttributes } ) {
 								'tymeslot'
 							) }
 							__nextHasNoMarginBottom
+							__next40pxDefaultSize
 						/>
 					) }
 					{ usesWidth && (
 						<RangeControl
 							label={ __( 'Max width (px)', 'tymeslot' ) }
 							value={ maxWidth }
-							onChange={ ( value ) => setAttributes( { maxWidth: value } ) }
+							onChange={ ( value ) =>
+								setAttributes( { maxWidth: value } )
+							}
 							min={ 200 }
 							max={ 2000 }
 							step={ 10 }
 							allowReset
 							__nextHasNoMarginBottom
+							__next40pxDefaultSize
 						/>
 					) }
 					{ ! isInline && ! usesWidth && (
@@ -192,21 +275,23 @@ export default function Edit( { attributes, setAttributes } ) {
 									: __( 'Book a Meeting', 'tymeslot' )
 							}
 							__nextHasNoMarginBottom
+							__next40pxDefaultSize
 						/>
 					</PanelBody>
 				) }
 			</InspectorControls>
 
 			<div className="tymeslot-placeholder">
-				<div className="tymeslot-placeholder__mark">{ TymeslotMark }</div>
+				<div className="tymeslot-placeholder__mark">
+					{ TymeslotMark }
+				</div>
 				<div className="tymeslot-placeholder__body">
 					<span className="tymeslot-placeholder__eyebrow">
 						{ __( 'Tymeslot booking', 'tymeslot' ) }
 					</span>
 					<strong className="tymeslot-placeholder__title">
 						{ effectiveUsername
-							? /* translators: 1: mode label, 2: username. */
-							  `${ modeLabel } · ${ effectiveUsername }`
+							? `${ modeLabel } · ${ address }`
 							: modeLabel }
 					</strong>
 					{ ! effectiveUsername && (

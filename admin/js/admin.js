@@ -216,7 +216,10 @@
 
 		var fields = {
 			username: document.getElementById( 'tymeslot-gen-username' ),
+			page: document.getElementById( 'tymeslot-gen-page' ),
+			meeting_type: document.getElementById( 'tymeslot-gen-meeting-type' ),
 			theme: document.getElementById( 'tymeslot-gen-theme' ),
+			primary_color: document.getElementById( 'tymeslot-gen-color' ),
 			locale: document.getElementById( 'tymeslot-gen-locale' ),
 			layout: document.getElementById( 'tymeslot-gen-layout' ),
 			initial_height: document.getElementById( 'tymeslot-gen-height' ),

@@ -92,6 +92,12 @@ $is_cloud     = ( Tymeslot_Settings::DEFAULT_INSTANCE === $instance_url );
 				</div>
 
 				<div class="tymeslot-field">
+					<label for="tymeslot-color"><?php esc_html_e( 'Accent colour', 'tymeslot' ); ?></label>
+					<input type="text" id="tymeslot-color" name="tymeslot_settings[primary_color]" value="<?php echo esc_attr( $settings['primary_color'] ); ?>" placeholder="#14b8a6" maxlength="7" />
+					<p class="tymeslot-field__hint"><?php esc_html_e( 'A hex colour such as #14b8a6, applied to embedded booking pages. Leave blank to keep your account’s palette.', 'tymeslot' ); ?></p>
+				</div>
+
+				<div class="tymeslot-field">
 					<label for="tymeslot-layout"><?php esc_html_e( 'Layout', 'tymeslot' ); ?></label>
 					<select id="tymeslot-layout" name="tymeslot_settings[layout]">
 						<?php foreach ( $layouts as $value => $label ) : ?>

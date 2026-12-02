@@ -29,9 +29,12 @@ $docs = Tymeslot_Settings::instance_url() . '/docs/embed';
 		<p><?php esc_html_e( 'Supported attributes:', 'tymeslot' ); ?></p>
 		<ul class="tymeslot-list">
 			<li><code>username</code> — <?php esc_html_e( 'your booking handle (defaults to the one saved in Setup)', 'tymeslot' ); ?></li>
+			<li><code>page</code> — <?php esc_html_e( 'a booking page’s slug, to embed that page instead of your main one', 'tymeslot' ); ?></li>
+			<li><code>type</code> — <?php esc_html_e( 'a meeting type’s slug, to open straight on that type', 'tymeslot' ); ?></li>
 			<li><code>mode</code> — <code>inline</code>, <code>popup</code>, <code>floating</code>, <?php esc_html_e( 'or', 'tymeslot' ); ?> <code>link</code></li>
-			<li><code>theme</code> — <code>1</code> (Quill) <?php esc_html_e( 'or', 'tymeslot' ); ?> <code>2</code> (Rhythm)</li>
-			<li><code>locale</code> — <code>en</code>, <code>de</code>, <code>uk</code>, <code>fr</code>, <code>it</code></li>
+			<li><code>theme</code> — <code>1</code> (Quill), <code>2</code> (Rhythm), <code>3</code> (Paper) <?php esc_html_e( 'or', 'tymeslot' ); ?> <code>4</code> (Folio)</li>
+			<li><code>color</code> — <?php esc_html_e( 'an accent colour such as #14b8a6', 'tymeslot' ); ?></li>
+			<li><code>locale</code> — <?php echo esc_html( implode( ', ', array_keys( Tymeslot_Settings::locales() ) ) ); ?></li>
 			<li><code>layout</code> — <code>column</code> <?php esc_html_e( 'or', 'tymeslot' ); ?> <code>default</code></li>
 			<li><code>height</code>, <code>width</code> — <?php esc_html_e( 'pixels (200–2000)', 'tymeslot' ); ?></li>
 			<li><code>label</code> — <?php esc_html_e( 'custom button / link text', 'tymeslot' ); ?></li>

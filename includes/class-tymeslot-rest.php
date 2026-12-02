@@ -58,7 +58,10 @@ class Tymeslot_Rest {
 				'args'                => array(
 					'mode'           => $string_arg,
 					'username'       => $string_arg,
+					'page'           => $string_arg,
+					'meeting_type'   => $string_arg,
 					'theme'          => $string_arg,
+					'primary_color'  => $string_arg,
 					'locale'         => $string_arg,
 					'layout'         => $string_arg,
 					'initial_height' => $string_arg,
@@ -82,7 +85,10 @@ class Tymeslot_Rest {
 			$mode,
 			array(
 				'username'       => $request->get_param( 'username' ),
+				'page'           => $request->get_param( 'page' ),
+				'meeting_type'   => $request->get_param( 'meeting_type' ),
 				'theme'          => $request->get_param( 'theme' ),
+				'primary_color'  => $request->get_param( 'primary_color' ),
 				'locale'         => $request->get_param( 'locale' ),
 				'layout'         => $request->get_param( 'layout' ),
 				'initial_height' => $request->get_param( 'initial_height' ),

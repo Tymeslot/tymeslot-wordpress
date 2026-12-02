@@ -56,6 +56,18 @@ $mode_meta = array(
 			</div>
 
 			<div class="tymeslot-field">
+				<label for="tymeslot-gen-page"><?php esc_html_e( 'Booking page (optional)', 'tymeslot' ); ?></label>
+				<input type="text" id="tymeslot-gen-page" placeholder="coaching" />
+				<p class="tymeslot-field__hint"><?php esc_html_e( 'The page’s slug, the part after your username in its address. Leave blank for your main page.', 'tymeslot' ); ?></p>
+			</div>
+
+			<div class="tymeslot-field">
+				<label for="tymeslot-gen-meeting-type"><?php esc_html_e( 'Meeting type (optional)', 'tymeslot' ); ?></label>
+				<input type="text" id="tymeslot-gen-meeting-type" placeholder="intro-call" />
+				<p class="tymeslot-field__hint"><?php esc_html_e( 'Opens straight on one meeting type. Tymeslot → Embed & Share shows each slug.', 'tymeslot' ); ?></p>
+			</div>
+
+			<div class="tymeslot-field">
 				<label for="tymeslot-gen-theme"><?php esc_html_e( 'Theme', 'tymeslot' ); ?></label>
 				<select id="tymeslot-gen-theme">
 					<option value=""><?php esc_html_e( 'Account default', 'tymeslot' ); ?></option>
@@ -63,6 +75,12 @@ $mode_meta = array(
 						<option value="<?php echo esc_attr( $id ); ?>"<?php selected( $id, $settings['theme'] ); ?>><?php echo esc_html( $label ); ?></option>
 					<?php endforeach; ?>
 				</select>
+			</div>
+
+			<div class="tymeslot-field">
+				<label for="tymeslot-gen-color"><?php esc_html_e( 'Accent colour', 'tymeslot' ); ?></label>
+				<input type="text" id="tymeslot-gen-color" value="<?php echo esc_attr( $settings['primary_color'] ); ?>" placeholder="#14b8a6" maxlength="7" />
+				<p class="tymeslot-field__hint"><?php esc_html_e( 'A hex colour such as #14b8a6. Leave blank to keep your account’s palette.', 'tymeslot' ); ?></p>
 			</div>
 
 			<div class="tymeslot-field">
