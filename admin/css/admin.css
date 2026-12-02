@@ -31,7 +31,7 @@
 	border: 1px solid var(--ts-line);
 }
 
-.tymeslot-admin__logo svg {
+.tymeslot-admin__logo img {
 	height: 34px;
 	width: auto;
 	display: block;

@@ -18,18 +18,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wrap tymeslot-admin">
 	<header class="tymeslot-admin__header">
 		<span class="tymeslot-admin__logo">
-			<?php
-			// Inline the wordmark SVG (already trusted, shipped with the plugin).
-			$wordmark = TYMESLOT_PATH . 'assets/img/wordmark.svg';
-			if ( file_exists( $wordmark ) ) {
-				echo wp_kses(
-					file_get_contents( $wordmark ), // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-					Tymeslot_Admin::svg_kses()
-				);
-			} else {
-				echo '<strong>Tymeslot</strong>';
-			}
-			?>
+			<img src="<?php echo esc_url( TYMESLOT_URL . 'assets/img/wordmark.svg' ); ?>" alt="<?php esc_attr_e( 'Tymeslot', 'tymeslot' ); ?>" height="34" />
 		</span>
 		<p class="tymeslot-admin__tagline"><?php esc_html_e( 'Add your booking page to WordPress — no code required.', 'tymeslot' ); ?></p>
 	</header>

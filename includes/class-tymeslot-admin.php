@@ -171,50 +171,6 @@ class Tymeslot_Admin {
 	}
 
 	/**
-	 * Allowed-tag map for sanitising inline brand SVGs with wp_kses().
-	 *
-	 * @return array<string,array<string,bool>>
-	 */
-	public static function svg_kses() {
-		$attrs = array(
-			'xmlns'         => true,
-			'viewbox'       => true,
-			'width'         => true,
-			'height'        => true,
-			'fill'          => true,
-			'd'             => true,
-			'id'            => true,
-			'x1'            => true,
-			'y1'            => true,
-			'x2'            => true,
-			'y2'            => true,
-			'offset'        => true,
-			'stop-color'    => true,
-			'stop-opacity'  => true,
-			'style'         => true,
-			'class'         => true,
-			'cx'            => true,
-			'cy'            => true,
-			'r'             => true,
-			'opacity'       => true,
-			'gradientunits' => true,
-		);
-
-		return array(
-			'svg'            => $attrs,
-			'defs'           => $attrs,
-			'lineargradient' => $attrs,
-			'radialgradient' => $attrs,
-			'stop'           => $attrs,
-			'path'           => $attrs,
-			'circle'         => $attrs,
-			'rect'           => $attrs,
-			'g'              => $attrs,
-			'text'           => $attrs,
-		);
-	}
-
-	/**
 	 * Inline-SVG data URI for the menu icon (brand mark, monochrome so it
 	 * tints with the admin colour scheme).
 	 *
