@@ -19,9 +19,11 @@
     "lint:css": "wp-scripts lint-style",
     "format": "wp-scripts format",
     "packages-update": "wp-scripts packages-update",
-    "env": "wp-env"
+    "env": "wp-env",
+    "test:php": "wp-env run tests-cli mkdir -p wp-content/uploads && wp-env run tests-cli --env-cwd=wp-content/plugins/tymeslot-wordpress vendor/bin/phpunit"
   },
   "devDependencies": {
+    "@wordpress/env": "^12.2.0",
     "@wordpress/scripts": "^27.9.0"
   }
 }

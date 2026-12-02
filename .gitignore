@@ -22,3 +22,6 @@ Thumbs.db
 # Local screenshot helpers
 /.shots/
 /.shots*.mjs
+
+# Test runner cache
+.phpunit.result.cache

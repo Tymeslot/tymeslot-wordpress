@@ -1,0 +1,103 @@
+=== 1 inline
+<!-- Tymeslot Inline -->
+<div id="tymeslot-booking" data-username="sarah"></div>
+<script src="https://x.test/embed.js" async></script>
+=== 2 inline
+<!-- Tymeslot Inline -->
+<div id="tymeslot-booking" data-username="sarah" data-locale="fr" data-theme="2" data-primary-color="#aabbcc" data-layout="column" data-initial-height="700" data-max-width="1000"></div>
+<script src="https://x.test/embed.js" async></script>
+=== 3 popup
+<!-- Tymeslot Popup -->
+<a href="https://x.test/sarah" target="_blank" rel="noopener" onclick="if(window.TymeslotBooking){event.preventDefault();TymeslotBooking.open('sarah')}">Book a Meeting</a>
+<script src="https://x.test/embed.js" async></script>
+=== 4 popup
+<!-- Tymeslot Popup -->
+<a href="https://x.test/sarah?layout=column&amp;locale=fr" target="_blank" rel="noopener" onclick="if(window.TymeslotBooking){event.preventDefault();TymeslotBooking.open('sarah', {layout: 'column', locale: 'fr', maxWidth: 900, primaryColor: '#a1b2c3', theme: '3'})}">Réserver une réunion</a>
+<script src="https://x.test/embed.js" async></script>
+=== 5 floating
+<!-- Tymeslot Floating Button -->
+<script src="https://x.test/embed.js" async></script>
+<script>
+  (function() {
+    var init = function() {
+      if (window.TymeslotBooking) {
+        TymeslotBooking.initFloating('sarah', {layout: 'column', locale: 'de', maxWidth: 1200, primaryColor: '#123456', theme: '4'});
+      } else {
+        setTimeout(init, 100);
+      }
+    };
+    init();
+  })();
+</script>
+=== 6 floating
+<!-- Tymeslot Floating Button -->
+<script src="https://x.test/embed.js" async></script>
+<script>
+  (function() {
+    var init = function() {
+      if (window.TymeslotBooking) {
+        TymeslotBooking.initFloating('sarah');
+      } else {
+        setTimeout(init, 100);
+      }
+    };
+    init();
+  })();
+</script>
+=== 7 link
+<a href="https://x.test/sarah?layout=column&locale=de">Termin vereinbaren</a>
+=== 8 link
+<a href="https://x.test/sarah">Schedule a meeting</a>
+=== 9 link
+<a href="https://x.test/sarah?locale=pt">Agende uma reunião</a>
+=== 10 inline
+<!-- Tymeslot Inline -->
+<div id="tymeslot-booking" data-username="sarah/coaching" data-meeting-type="intro-call" data-layout="column"></div>
+<script src="https://x.test/embed.js" async></script>
+=== 11 popup
+<!-- Tymeslot Popup -->
+<a href="https://x.test/sarah/coaching/intro-call?locale=uk" target="_blank" rel="noopener" onclick="if(window.TymeslotBooking){event.preventDefault();TymeslotBooking.open('sarah/coaching', {meetingType: 'intro-call', locale: 'uk'})}">Запланувати зустріч</a>
+<script src="https://x.test/embed.js" async></script>
+=== 12 floating
+<!-- Tymeslot Floating Button -->
+<script src="https://x.test/embed.js" async></script>
+<script>
+  (function() {
+    var init = function() {
+      if (window.TymeslotBooking) {
+        TymeslotBooking.initFloating('sarah', {meetingType: 'intro-call'});
+      } else {
+        setTimeout(init, 100);
+      }
+    };
+    init();
+  })();
+</script>
+=== 13 link
+<a href="https://x.test/sarah/coaching/intro-call?layout=column&locale=cs">Naplánovat schůzku</a>
+=== 14 inline
+<!-- Tymeslot Inline -->
+<div id="tymeslot-booking" data-username="sarah"></div>
+<script src="https://x.test/embed.js" async></script>
+=== 15 inline
+<!-- Tymeslot Inline -->
+<div id="tymeslot-booking" data-username="sarah" data-initial-height="200" data-max-width="2000"></div>
+<script src="https://x.test/embed.js" async></script>
+=== 16 inline
+<!-- Tymeslot Inline -->
+<div id="tymeslot-booking" data-username="sarah"></div>
+<script src="https://x.test/embed.js" async></script>
+=== 17 popup
+<!-- Tymeslot Popup -->
+<a href="https://x.test/sarah?locale=es" target="_blank" rel="noopener" onclick="if(window.TymeslotBooking){event.preventDefault();TymeslotBooking.open('sarah', {locale: 'es'})}">Reservar una reunión</a>
+<script src="https://x.test/embed.js" async></script>
+=== 18 popup
+<!-- Tymeslot Popup -->
+<a href="https://x.test/sarah/team?locale=it" target="_blank" rel="noopener" onclick="if(window.TymeslotBooking){event.preventDefault();TymeslotBooking.open('sarah/team', {locale: 'it'})}">Prenota una riunione</a>
+<script src="https://x.test/embed.js" async></script>
+=== 19 link
+<a href="https://x.test/sarah?locale=pl">Zarezerwuj spotkanie</a>
+=== 20 inline
+<!-- Tymeslot Inline -->
+<div id="tymeslot-booking" data-username="sarah" data-locale="en-GB"></div>
+<script src="https://x.test/embed.js" async></script>

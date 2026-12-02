@@ -1,0 +1,22 @@
+[
+ {"mode":"inline","u":"sarah"},
+ {"mode":"inline","u":"sarah","locale":"fr","theme":"2","primary_color":"#ABC","layout":"column","initial_height":"700","max_width":"1000"},
+ {"mode":"popup","u":"sarah"},
+ {"mode":"popup","u":"sarah","locale":"fr","theme":"3","primary_color":"#a1B2c3","layout":"column","max_width":"900"},
+ {"mode":"floating","u":"sarah","locale":"de","theme":"4","primary_color":"#123456","layout":"column","max_width":"1200"},
+ {"mode":"floating","u":"sarah"},
+ {"mode":"link","u":"sarah","layout":"column","locale":"de"},
+ {"mode":"link","u":"sarah"},
+ {"mode":"link","u":"sarah","locale":"pt"},
+ {"mode":"inline","u":"sarah","page":"coaching","type":"intro-call","layout":"column"},
+ {"mode":"popup","u":"sarah","page":"coaching","type":"intro-call","locale":"uk"},
+ {"mode":"floating","u":"sarah","type":"intro-call"},
+ {"mode":"link","u":"sarah","page":"coaching","type":"intro-call","layout":"column","locale":"cs"},
+ {"mode":"inline","u":"sarah","initial_height":"199","max_width":"2001"},
+ {"mode":"inline","u":"sarah","initial_height":"200","max_width":"2000"},
+ {"mode":"inline","u":"sarah","theme":"abc","locale":"FR","primary_color":"red"},
+ {"mode":"popup","u":"sarah","layout":"default","locale":"es"},
+ {"mode":"popup","u":"sarah","locale":"it","page":"team"},
+ {"mode":"link","u":"sarah","locale":"pl"},
+ {"mode":"inline","u":"sarah","locale":"en-GB"}
+]

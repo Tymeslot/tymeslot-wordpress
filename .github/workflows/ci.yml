@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    name: Lint (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.4', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+      - name: Syntax check
+        run: find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l > /dev/null
+      - run: composer install --no-interaction --no-progress
+      - name: WordPress Coding Standards
+        if: matrix.php == '8.4'
+        run: vendor/bin/phpcs
+
+  test:
+    name: PHPUnit (WordPress ${{ matrix.wp }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        wp: ['latest']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: composer install --no-interaction --no-progress
+      - name: Pin WordPress version
+        if: matrix.wp != 'latest'
+        run: echo '{"core":"WordPress/WordPress#${{ matrix.wp }}"}' > .wp-env.override.json
+      - run: npx --yes @wordpress/env start
+      - name: Uploads directory for the test library
+        run: npx @wordpress/env run tests-cli mkdir -p wp-content/uploads
+      - name: PHPUnit
+        run: npx @wordpress/env run tests-cli --env-cwd=wp-content/plugins/$(basename "$GITHUB_WORKSPACE") vendor/bin/phpunit

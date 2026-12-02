@@ -32,3 +32,11 @@ vendor/
 # Local test env + screenshot scratch (already gitignored; excluded here belt-and-braces)
 .shots/
 .wp-env.override.json
+
+# Dev-only parity harness
+dev/
+
+# Tests
+tests/
+phpunit.xml.dist
+.phpunit.result.cache
